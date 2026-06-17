@@ -1,0 +1,19 @@
+# Do not commit credentials or personal config
+*.env
+.env*
+credentials*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary files
+/tmp/
+
+# X automation (repo local)
+code/scripts/__pycache__/
