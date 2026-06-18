@@ -20,6 +20,7 @@ Ready-to-run Python scripts for scheduled digest delivery:
 
 - **`scripts/fetch_x_list_tweets.py`** — Fetches tweets from a configurable X list and formats them as a Telegram-ready digest.
 - **`scripts/fetch_x_list_ai_tweets.py`** — Same as above, with a different header. Configure both with your own list IDs.
+- **`scripts/format_tweetclaw_digest.py`** — Formats a saved TweetClaw export as the same Telegram-ready digest.
 
 ### Skills
 
@@ -38,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/xdevplatform/xurl/main/install.sh |
 
 ### 2. Configure X API Access
 
-1. Create an app at [X Developer Portal](https://developer.x.com/en/portal/dashboard)
+1. Create an app at [X Developer Portal](https://developer.x.com/en/portal/projects-and-apps)
 2. Set redirect URI to `http://localhost:8080/callback`
 3. Register and authenticate (run manually, not in an agent session):
 
@@ -65,6 +66,17 @@ Edit `LIST_ID` and `HOME` in the scripts to match your setup:
 # In scripts/fetch_x_list_tweets.py:
 LIST_ID = "YOUR_LIST_ID"   # Find via: xurl /2/users/me/list_memberships
 ```
+
+To build a digest from a local TweetClaw export instead of an X list call, save
+the export as JSON, JSONL, NDJSON, or CSV and run:
+
+```bash
+python3 scripts/format_tweetclaw_digest.py tweetclaw-export.jsonl
+```
+
+The formatter accepts common TweetClaw tweet fields such as `text`, `tweet_id`,
+`username`, and `tweet_url`, then prints `[SILENT]` when the export has no usable
+tweet rows.
 
 ### 5. Set Up Cron Jobs
 
