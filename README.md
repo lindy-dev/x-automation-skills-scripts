@@ -8,6 +8,7 @@ Scripts and skills for automating X (Twitter) curation — fetching tweets from 
 .
 ├── scripts/              # Ready-to-run Python scripts
 └── skills/               # Hermes Agent skill definitions
+    ├── hermes-tweet-digest/
     ├── social-list-digest/
     └── xurl/
 ```
@@ -25,6 +26,7 @@ Ready-to-run Python scripts for scheduled digest delivery:
 
 Reusable agent skills for use with Hermes Agent:
 
+- **`skills/hermes-tweet-digest/`** - A plugin-native digest workflow using Hermes Tweet for X/Twitter search and read-only collection before formatting.
 - **`skills/xurl/`** — The `xurl` skill: posting, searching, reading timelines, managing media, and raw X API v2 access. Includes a bookmark export script.
 - **`skills/social-list-digest/`** — The `social-list-digest` skill: building paginated digest reports from X lists with formatting and Telegram delivery.
 
@@ -55,6 +57,7 @@ Copy the skill directories to your Hermes profile:
 ```bash
 cp -r skills/xurl ~/.hermes/profiles/<your-profile>/skills/social-media/
 cp -r skills/social-list-digest ~/.hermes/profiles/<your-profile>/skills/social-media/
+cp -r skills/hermes-tweet-digest ~/.hermes/profiles/<your-profile>/skills/social-media/
 ```
 
 ### 4. Configure Scripts
